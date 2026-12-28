@@ -37,10 +37,57 @@ The `getRegistrationNumber()` method in `Vehicle` is declared `final`.
 
 Attempting to override it in `Taxi` produces a compiler error because Java does not allow a subclass to override a final method.
 
-**Compiler error:** [Paste the exact compiler error after performing the experiment.]
+Taxi.java:27: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+                  ^
+  overridden method is final
+1 error
 
 **Explanation:** The `final` keyword prevents subclasses from overriding the method. This protects the original implementation in the parent class.
 
 ## AI Use
 
 AI assistance was used for explanations, debugging guidance, and understanding Java concepts during the assignment.
+## Question 3 – Polymorphism
+
+Implemented in the `q3-polymorphism` folder.
+
+### Classes and Responsibilities
+
+- **Employee:** The parent class containing employee details, monthly salary, pay calculation and role.
+- **HourlyEmployee:** Calculates normal pay for the first 160 hours and overtime pay at 1.5 times the hourly rate.
+- **CommissionEmployee:** Calculates pay using base salary plus commission earned from sales.
+- **Intern:** Receives a fixed stipend of GHS 1,200.
+- **Payroll:** Calculates total payroll, bonuses and employee descriptions.
+- **PayrollTest:** Tests all employee types using a single `Employee[]` array.
+
+### Compile-Time Polymorphism
+
+Compile-time polymorphism is demonstrated through method overloading in the `Payroll` class.
+
+The two overloaded methods are:
+
+- `calculateBonus(Employee e)` – calculates a default 10% bonus.
+- `calculateBonus(Employee e, double percent)` – calculates a bonus using a specified percentage.
+
+The compiler determines which method to call based on the arguments supplied.
+
+### Run-Time Polymorphism
+
+Run-time polymorphism is demonstrated through method overriding in the employee subclasses.
+
+`HourlyEmployee` and `CommissionEmployee` override `calculatePay()` and `getRole()`. `Intern` overrides `getRole()`.
+
+The `Employee[]` array can hold different employee objects. When `toString()` calls `getRole()` and `calculatePay()`, Java uses the actual object's overridden methods.
+
+This is why each employee displays the correct role and pay even though the array type is `Employee[]`.
+
+### Testing Results
+
+The program successfully calculated:
+
+- Total payroll: GHS 14,950.00
+- Default bonus (10%): GHS 500.00
+- Custom bonus (15%): GHS 750.00
+
+The program also correctly described hourly employees by hours worked and commission employees by sales total.
